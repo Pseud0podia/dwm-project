@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Predictor - Lung Cancer & Heart Disease</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #f7f7f8;
+        --card: #ffffff;
+        --text: #0b0b0c;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --primary: #0b0b0c;
+        --primary-contrast: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0b0c;
+          --card: #121214;
+          --text: #e5e7eb;
+          --muted: #9ca3af;
+          --border: #1f2937;
+          --primary: #e5e7eb;
+          --primary-contrast: #0b0b0c;
+        }
+      }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.3px;
+        color: var(--text);
+      }
+      .nav-links {
+        display: flex;
+        gap: 16px;
+      }
+      .nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        opacity: 0.9;
+      }
+      .nav a:hover {
+        text-decoration: underline;
+      }
+      .hero {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+        margin-bottom: 8px;
+      }
+      .hero p {
+        font-size: 1rem;
+        color: var(--muted);
+      }
+      .cta {
+        margin-top: 16px;
+        display: inline-block;
+        background: var(--primary);
+        color: var(--primary-contrast);
+        padding: 12px 16px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        border: 1px solid var(--primary);
+        margin: 8px;
+      }
+      .cta:hover {
+        opacity: 0.92;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        height: 100%;
+      }
+      .card h3 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+        color: var(--text);
+      }
+      .list {
+        margin-left: 18px;
+      }
+      .list li {
+        margin: 8px 0;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .section-title {
+        margin-top: 18px;
+        margin-bottom: 8px;
+        font-size: 0.98rem;
+        color: var(--muted);
+      }
+      .predictor-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .predictor-card h2 {
+        font-size: 1.4rem;
+        margin-bottom: 8px;
+      }
+      .predictor-card p {
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .footer {
+        margin-top: 20px;
+        padding-top: 12px;
+        font-size: 0.9rem;
+        color: var(--muted);
+        text-align: center;
+        border-top: 1px solid var(--border);
+      }
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 1.5rem;
+        }
+        .nav-links {
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="nav">
+        <div class="brand">� Health Predictor</div>
+        <div class="nav-links">
+          <a href="/predictor">Lung Cancer Predictor</a>
+          <a href="/heart-disease">Heart Disease Predictor</a>
+        </div>
+      </div>
+
+      <div class="hero">
+        <h1>AI-Powered Health Risk Assessment</h1>
+        <p>
+          Early detection saves lives. Know your risks, recognize the signs, and
+          take action.
+        </p>
+        <div style="margin-top: 16px">
+          <a class="cta" href="/predictor">🫁 Lung Cancer Assessment</a>
+          <a class="cta" href="/heart-disease">❤️ Heart Disease Assessment</a>
+        </div>
+      </div>
+
+
+      <h2 class="section-title">Health Information</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>🫁 Lung Cancer - Risk Factors</h3>
+          <ul class="list">
+            <li>Smoking and second-hand smoke exposure</li>
+            <li>Family history and genetic predisposition</li>
+            <li>Exposure to radon, asbestos, and air pollution</li>
+            <li>Occupational hazards (mining, construction, factories)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🫁 Lung Cancer - Symptoms</h3>
+          <ul class="list">
+            <li>Persistent cough or changes in a chronic cough</li>
+            <li>Shortness of breath and wheezing</li>
+            <li>Chest pain, hoarseness, or difficulty swallowing</li>
+            <li>Unexplained weight loss or fatigue</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>❤️ Heart Disease - Risk Factors</h3>
+          <ul class="list">
+            <li>High blood pressure and cholesterol</li>
+            <li>Smoking, diabetes, and obesity</li>
+            <li>Family history of heart disease</li>
+            <li>Physical inactivity and poor diet</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>❤️ Heart Disease - Symptoms</h3>
+          <ul class="list">
+            <li>Chest pain or discomfort (angina)</li>
+            <li>Shortness of breath during activity</li>
+            <li>Pain in neck, jaw, throat, or back</li>
+            <li>Irregular heartbeat or palpitations</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🏃 Prevention Tips</h3>
+          <ul class="list">
+            <li>Quit smoking; avoid exposure to second-hand smoke</li>
+            <li>Stay physically active and maintain healthy weight</li>
+            <li>Eat a heart-healthy diet rich in fruits and vegetables</li>
+            <li>Get regular health check-ups if at risk</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🩺 When to Seek Help</h3>
+          <ul class="list">
+            <li>Experience persistent or worsening symptoms</li>
+            <li>Have multiple risk factors for disease</li>
+            <li>Notice sudden changes in health status</li>
+            <li>Family history suggests increased risk</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer">
+        This information is educational and not a diagnosis. Please consult a
+        healthcare professional for medical advice.
+      </div>
+    </div>
+  </body>
+</html>

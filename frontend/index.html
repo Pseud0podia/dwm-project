@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lung Cancer Prediction System</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #f7f7f8;
+        --card: #ffffff;
+        --text: #0b0b0c;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --primary: #0b0b0c;
+        --primary-contrast: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0b0c;
+          --card: #121214;
+          --text: #e5e7eb;
+          --muted: #9ca3af;
+          --border: #1f2937;
+          --primary: #e5e7eb;
+          --primary-contrast: #0b0b0c;
+        }
+      }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 24px;
+      }
+      .nav {
+        max-width: 960px;
+        margin: 0 auto 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.3px;
+        color: var(--text);
+      }
+      .nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        opacity: 0.9;
+        margin-left: 16px;
+      }
+      .nav a:hover {
+        text-decoration: underline;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+      }
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .header {
+        text-align: left;
+        margin-bottom: 16px;
+      }
+      .header h1 {
+        font-size: 1.6em;
+        margin-bottom: 4px;
+        font-weight: 700;
+      }
+      .header p {
+        font-size: 0.95em;
+        color: var(--muted);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .form-section {
+        margin-bottom: 16px;
+      }
+      .section-title {
+        font-size: 1em;
+        color: var(--text);
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+      label {
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 6px;
+        font-size: 0.9em;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-size: 0.98em;
+        background: var(--card);
+        color: var(--text);
+      }
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #c9c9cf;
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+      }
+      button {
+        background: var(--primary);
+        color: var(--primary-contrast);
+        border: 1px solid var(--primary);
+        padding: 12px 18px;
+        font-size: 1em;
+        font-weight: 600;
+        border-radius: 12px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 10px;
+      }
+      button:hover {
+        opacity: 0.92;
+      }
+      #result {
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 12px;
+        min-height: 52px;
+      }
+      .result-success {
+        background: rgba(34, 197, 94, 0.08);
+        color: var(--text);
+        border: 1px solid var(--border);
+        text-align: center;
+        padding: 16px;
+        border-radius: 12px;
+        font-size: 1.02em;
+      }
+      .result-warning {
+        background: rgba(244, 63, 94, 0.08);
+        color: var(--text);
+        border: 1px solid var(--border);
+        text-align: center;
+        padding: 16px;
+        border-radius: 12px;
+        font-size: 1.02em;
+      }
+      .result-loading {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.98em;
+      }
+      .probability-bar {
+        width: 100%;
+        height: 8px;
+        background: var(--border);
+        border-radius: 999px;
+        margin-top: 10px;
+        overflow: hidden;
+      }
+      .probability-fill {
+        height: 100%;
+        background: #60a5fa;
+        transition: width 0.4s ease;
+        color: transparent;
+      }
+      @media (max-width: 768px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .header h1 {
+          font-size: 1.35em;
+        }
+        .card {
+          padding: 16px;
+        }
+        .nav-links {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .nav a {
+          margin-left: 0;
+          margin-top: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nav">
+      <div class="brand">� Health Predictor</div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predictor">Lung Cancer</a>
+        <a href="/heart-disease">Heart Disease</a>
+      </div>
+    </div>
+    <div class="container">
+      <div class="header">
+        <h1>🫁 Lung Cancer Prediction System</h1>
+        <p>AI-Powered Risk Assessment Tool</p>
+      </div>
+
+      <div class="card">
+        <form id="predictForm">
+          <div class="form-section">
+            <h2 class="section-title">👤 Demographics</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="AGE">Age</label>
+                <input
+                  name="AGE"
+                  id="AGE"
+                  type="number"
+                  min="18"
+                  max="85"
+                  value="50"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="GENDER">Gender</label>
+                <select name="GENDER" id="GENDER" required>
+                  <option value="">Select Gender</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2 class="section-title">🚬 Lifestyle & Behavior</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="SMOKING">Smoking</label>
+                <select name="SMOKING" id="SMOKING" required>
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ALCOHOLCONSUMING">Alcohol Consuming</label>
+                <select name="ALCOHOLCONSUMING" id="ALCOHOLCONSUMING" required>
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="PEER_PRESSURE">Peer Pressure</label>
+                <select name="PEER_PRESSURE" id="PEER_PRESSURE" required>
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2 class="section-title">⚠️ Signs & Symptoms</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="YELLOW_FINGERS">Yellow Fingers</label>
+                <select name="YELLOW_FINGERS" id="YELLOW_FINGERS" required>
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ANXIETY">Anxiety</label>
+                <select name="ANXIETY" id="ANXIETY" required>
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="CHRONICDISEASE">Chronic Disease</label>
+                <select name="CHRONICDISEASE" id="CHRONICDISEASE" required>
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="FATIGUE">Fatigue</label>
+                <select name="FATIGUE" id="FATIGUE" required>
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ALLERGY">Allergy</label>
+                <select name="ALLERGY" id="ALLERGY" required>
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="WHEEZING">Wheezing</label>
+                <select name="WHEEZING" id="WHEEZING" required>
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="COUGHING">Coughing</label>
+                <select name="COUGHING" id="COUGHING" required>
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="SHORTNESSOFBREATH">Shortness of Breath</label>
+                <select
+                  name="SHORTNESSOFBREATH"
+                  id="SHORTNESSOFBREATH"
+                  required
+                >
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="SWALLOWINGDIFFICULTY">Swallowing Difficulty</label>
+                <select
+                  name="SWALLOWINGDIFFICULTY"
+                  id="SWALLOWINGDIFFICULTY"
+                  required
+                >
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="CHESTPAIN">Chest Pain</label>
+                <select name="CHESTPAIN" id="CHESTPAIN" required>
+                  <option value="">Select</option>
+                  <option>YES</option>
+                  <option>NO</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit">🔍 Analyze Risk</button>
+        </form>
+
+        <div id="result"></div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("predictForm");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        // Convert number fields
+        data["AGE"] = Number(data["AGE"]);
+        // Convert YES/NO to 2/1 for numeric symptom fields (YES=2, NO=1)
+        [
+          "YELLOW_FINGERS",
+          "ANXIETY",
+          "PEER_PRESSURE",
+          "CHRONICDISEASE",
+          "FATIGUE",
+          "ALLERGY",
+          "WHEEZING",
+          "ALCOHOLCONSUMING",
+          "COUGHING",
+          "SHORTNESSOFBREATH",
+          "SWALLOWINGDIFFICULTY",
+          "CHESTPAIN",
+        ].forEach((field) => {
+          if (data[field] === "YES") {
+            data[field] = 2;
+          } else if (data[field] === "NO") {
+            data[field] = 1;
+          }
+        });
+        const resDiv = document.getElementById("result");
+        resDiv.innerHTML =
+          '<div class="result-loading">⏳ Analyzing data...</div>';
+        try {
+          const resp = await fetch("/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+          const json = await resp.json();
+
+          // Display result beautifully
+          const prob = json.probability
+            ? (json.probability * 100).toFixed(1)
+            : "N/A";
+          const pred = json.prediction === "YES" ? "High Risk" : "Low Risk";
+          const icon = json.prediction === "YES" ? "⚠️" : "✅";
+
+          if (json.prediction === "YES") {
+            resDiv.innerHTML = `
+              <div class="result-warning">
+                <h2>${icon} ${pred}</h2>
+                <p style="margin-top: 15px; font-size: 1.5em; font-weight: bold;">Risk Probability: ${prob}%</p>
+                <p style="margin-top: 10px; font-size: 0.9em;">Please consult with a healthcare professional for proper diagnosis and treatment.</p>
+              </div>
+            `;
+          } else {
+            resDiv.innerHTML = `
+              <div class="result-success">
+                <h2>${icon} ${pred}</h2>
+                <p style="margin-top: 15px; font-size: 1.5em; font-weight: bold;">Risk Probability: ${prob}%</p>
+                <p style="margin-top: 10px; font-size: 0.9em;">Continue healthy lifestyle practices and regular check-ups.</p>
+              </div>
+            `;
+          }
+        } catch (err) {
+          resDiv.innerHTML = `<div class="result-warning">❌ Error: ${err.message}</div>`;
+        }
+      });
+    </script>
+  </body>
+</html>
